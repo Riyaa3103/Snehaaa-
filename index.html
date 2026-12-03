@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff6f91" />
+  <title>Happy Birthday Sneha! 🎂</title>
+  <style>
+    :root {
+      --pink: #ff6f91;
+      --deep: #a83262;
+      --cream: #fff8f3;
+      --gold: #ffd166;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #54243a;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 10% 15%, #ffe0e9 0 9%, transparent 10%),
+        radial-gradient(circle at 90% 25%, #ffe9b8 0 8%, transparent 9%),
+        linear-gradient(135deg, #fff4f7, #fff9e9 55%, #ffe6ee);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .hero {
+      text-align: center;
+      padding: 76px 18px 38px;
+      position: relative;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font: 700 12px/1.5 Arial, sans-serif;
+      color: var(--deep);
+    }
+    h1 {
+      margin: 12px 0;
+      color: var(--deep);
+      font-size: clamp(2.7rem, 8vw, 5.5rem);
+      line-height: 1.03;
+      text-shadow: 2px 3px 0 #ffd9e4;
+    }
+    .subtitle {
+      font: 17px/1.6 Arial, sans-serif;
+      max-width: 620px;
+      margin: 14px auto 0;
+      color: #75445a;
+    }
+    .date {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 10px 19px;
+      border: 1px solid #f3b2c5;
+      border-radius: 999px;
+      background: #ffffffb8;
+      font: 700 14px Arial, sans-serif;
+    }
+    .actions { margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 21px;
+      background: var(--pink);
+      color: white;
+      font: 700 15px Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 7px 18px #d94d7a35;
+      transition: transform .2s, background .2s;
+    }
+    button:hover { transform: translateY(-2px); background: var(--deep); }
+    button.secondary { background: white; color: var(--deep); border: 1px solid #f0b3c6; }
+    .section { width: min(1050px, 92%); margin: 0 auto; padding: 24px 0 58px; }
+    h2 { text-align: center; color: var(--deep); font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 9px; }
+    .section-note { text-align: center; font: 15px/1.6 Arial, sans-serif; color: #87596b; margin: 0 auto 27px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .photo {
+      margin: 0;
+      padding: 10px 10px 15px;
+      background: white;
+      border-radius: 17px;
+      box-shadow: 0 12px 32px #9b45601c;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform .25s, box-shadow .25s;
+    }
+    .photo:hover { transform: rotate(0) translateY(-5px); box-shadow: 0 18px 38px #9b45602b; }
+    .photo img { display: block; width: 100%; height: 340px; object-fit: cover; border-radius: 10px; }
+    .photo figcaption { text-align: center; padding-top: 12px; color: #a34d6d; font: italic 15px Arial, sans-serif; }
+    .message {
+      max-width: 760px;
+      margin: 5px auto 70px;
+      padding: 32px 25px;
+      text-align: center;
+      border-radius: 24px;
+      background: #ffffffc9;
+      box-shadow: 0 14px 40px #9b45601c;
+      border: 1px solid #f7d0dc;
+    }
+    .message p { font-size: 1.18rem; line-height: 1.8; margin: 12px 0; }
+    .signature { color: var(--deep); font-style: italic; font-size: 1.3rem !important; }
+    footer { text-align: center; padding: 0 15px 35px; color: #9a687b; font: 13px Arial, sans-serif; }
+    .floating { position: fixed; bottom: -35px; z-index: -1; opacity: .35; animation: floatUp 11s linear infinite; }
+    @keyframes floatUp { to { transform: translateY(-115vh) rotate(35deg); opacity: 0; } }
+    @media (max-width: 650px) {
+      .hero { padding-top: 58px; }
+      .gallery { grid-template-columns: 1fr; gap: 16px; }
+      .photo img { height: auto; max-height: 520px; object-fit: contain; background: #fff5f8; }
+      .message { padding: 25px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">A little celebration for someone special</div>
+    <h1>Happy Birthday,<br>Sneha! 🎂</h1>
+    <p class="subtitle">Today is all about you — your smile, your memories, and all the lovely moments still waiting to happen.</p>
+    <div class="date">December 9 • Your special day ✨</div>
+    <div class="actions">
+      <button id="birthdaySong" type="button">▶ Play birthday wishes</button>
+      <button class="secondary" id="stopSong" type="button">Stop audio</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>Our little photo memories 💗</h2>
+      <p class="section-note">Four snapshots, countless memories.</p>
+      <div class="gallery">
+        <figure class="photo" style="--tilt:-1deg">
+          <img src="assets/photo1.jpg" alt="Birthday memory photo 1" />
+          <figcaption>Smiles worth remembering 🌸</figcaption>
+        </figure>
+        <figure class="photo" style="--tilt:1deg">
+          <img src="assets/photo2.jpg" alt="Birthday memory photo 2" />
+          <figcaption>Beautiful moments together ✨</figcaption>
+        </figure>
+        <figure class="photo" style="--tilt:1deg">
+          <img src="assets/photo3.jpg" alt="Birthday memory photo 3" />
+          <figcaption>More memories, more laughter 💕</figcaption>
+        </figure>
+        <figure class="photo" style="--tilt:-1deg">
+          <img src="assets/photo4.jpg" alt="Birthday memory photo 4" />
+          <figcaption>A day to keep close forever 🦋</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="message">
+      <h2>For you, Sneha 💌</h2>
+      <p>May your birthday be filled with happiness, love, laughter, and everything that makes your heart smile.</p>
+      <p>Keep shining, keep dreaming, and keep being your wonderful self. Wishing you a beautiful year ahead!</p>
+      <p class="signature">With lots of love — Happy Birthday! 💖</p>
+    </section>
+  </main>
+
+  <footer>Made with love for Sneha • December 9</footer>
+
+  <script>
+    // Uses your browser's built-in speech voice to say the requested line three times.
+    // Browsers require a tap/click before playing speech.
+    const playButton = document.getElementById("birthdaySong");
+    const stopButton = document.getElementById("stopSong");
+
+    playButton.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        alert("Sorry, this browser does not support spoken audio. Try opening the site in Chrome.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const message = "Happy birthday Sneha. Happy birthday Sneha. Happy birthday Sneha.";
+      const speech = new SpeechSynthesisUtterance(message);
+      speech.lang = "en-IN";
+      speech.rate = 0.88;
+      speech.pitch = 1.12;
+      speech.volume = 1;
+      window.speechSynthesis.speak(speech);
+    });
+
+    stopButton.addEventListener("click", () => window.speechSynthesis.cancel());
+
+    // Gentle floating hearts and sparkles
+    const symbols = ["💗", "✨", "💕", "🌸"];
+    for (let i = 0; i < 13; i++) {
+      const item = document.createElement("span");
+      item.className = "floating";
+      item.textContent = symbols[i % symbols.length];
+      item.style.left = (Math.random() * 100) + "vw";
+      item.style.animationDelay = (Math.random() * 10) + "s";
+      item.style.animationDuration = (8 + Math.random() * 8) + "s";
+      item.style.fontSize = (16 + Math.random() * 18) + "px";
+      document.body.appendChild(item);
+    }
+  </script>
+</body>
+</html>
